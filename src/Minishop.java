@@ -4,6 +4,7 @@ public class Minishop {
     public static void main(String[] args){
         Scanner scanner = new Scanner(System.in);
         double gesamtpreis = 0;
+        int menge = 0;
         int wahl = 0;
         double wasser = 0;
         double brot = 0;
@@ -27,30 +28,35 @@ public class Minishop {
 
             if(wahl == 1){
                 System.out.println("Wie viel flasche Wasser möchten sie Kaufen: ");
-                wasser = scanner.nextFloat();
-                wasser = wasser * 1.50;
+                menge = scanner.nextInt();
+                wasser = wasser + menge * 1.50;
                 System.out.println("Total beitag ist: " + wasser + " €");
+                gesamtpreis = wasser + brot + milch + schoko;
+
             }
 
             else if(wahl == 2){
                 System.out.println("Wie viel Brot möchten sie Kaufen: ");
-                brot = scanner.nextFloat();
-                brot = brot * 2.50;
+                menge = scanner.nextInt();
+                brot = brot + menge * 2.50;
                 System.out.println("Total beitag ist: " + brot + " €");
+                gesamtpreis = wasser + brot + milch + schoko;
             }
 
             else if(wahl == 3){
                 System.out.println("Wie viel flasche Milch möchten sie Kaufen: ");
-                milch = scanner.nextFloat();
-                milch = milch * 1.80;
+                menge = scanner.nextInt();
+                milch = milch + menge * 1.80;
                 System.out.println("Total beitag ist: " + milch + " €");
+                gesamtpreis = wasser + brot + milch + schoko;
             }
 
             else if(wahl == 4){
                 System.out.println("Wie viel Schokolade möchten sie Kaufen: ");
-                schoko = scanner.nextFloat();
-                schoko = schoko * 3.00;
+                menge = scanner.nextInt();
+                schoko = schoko + menge * 3.00;
                 System.out.println("Total beitag ist: " + schoko + " €");
+                gesamtpreis = wasser + brot + milch + schoko;
             }
 
             else if(wahl == 5){
@@ -64,21 +70,30 @@ public class Minishop {
 
             }
 
-            else if(wahl == 6){
-                System.out.println("Gesamte Beitrag: " + gesamtpreis);
-                System.out.println("gezahlter Beitrag: ");
-                beitrag = scanner.nextFloat();
-                if(beitrag >= gesamtpreis){
-                    double rückgeld = beitrag - gesamtpreis;
-                    System.out.println("Zahlung erfolgreich!");
-                    System.out.println("Rückgeld: " + rückgeld + " €");
-                    System.out.println("Vielen Dank für ihren Einkauf!");
+            else if(wahl == 6) {
+                if (gesamtpreis == 0) {
+                    System.out.println("Ihre WarrenKorb ist leer!");
+                } else {
+                    System.out.println("Gesamte Beitrag: " + gesamtpreis);
+                    System.out.println("gezahlter Beitrag: ");
+                    beitrag = scanner.nextDouble();
+                    if (beitrag >= gesamtpreis) {
+                        double rückgeld = beitrag - gesamtpreis;
+                        System.out.println("Zahlung erfolgreich!");
+                        System.out.println("Rückgeld: " + rückgeld + " €");
+                        System.out.println("Vielen Dank für ihren Einkauf!");
+                        gesamtpreis = 0;
+                        menge = 0;
+                        milch = 0;
+                        brot = 0;
+                        schoko = 0;
+                        wasser = 0;
+                    } else {
+                        System.out.println("Unzureichendes Beitrag");
+                    }
                 }
-                else{
-                    System.out.println("Unzureichendes Beitrag");
-                }
-
             }
+
 
             else if(wahl == 7){
                 System.out.println("Vielen Dank für ihren Besuch!");
@@ -89,5 +104,6 @@ public class Minishop {
                 System.out.println("Ungültiger Auswahl!");
             }
         }
+        scanner.close();
     }
 }
